@@ -1,0 +1,140 @@
+<div class="flex flex-col min-h-screen bg-white">
+  <!-- Header Section -->
+  <div class="flex flex-col gap-6 pt-8">
+    <div class="flex flex-col gap-6 px-8">
+      <!-- Page Header -->
+      <div class="flex flex-col gap-5">
+        <div class="flex items-end gap-4 justify-between">
+          <!-- Title -->
+          <div class="flex flex-col gap-1 flex-1">
+            <h1 class="text-[30px] font-semibold leading-[38px] text-gray-900">Batch Identity Verification</h1>
+            <p class="text-base text-gray-600">View and manage batch identity verification data</p>
+          </div>
+
+          <!-- Search -->
+          <div class="w-80 h-11">
+            <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-border-input bg-white shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+                <path d="M17.5 17.5L13.875 13.875M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z" stroke="#01A2D5" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <input 
+                type="text" 
+                placeholder="Search" 
+                class="flex-1 text-base text-gray-500 outline-none bg-transparent"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="flex flex-col gap-6 px-8 mt-8">
+    <div class="flex flex-col rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+      <!-- Card Header -->
+      <div class="flex items-center justify-between px-6 py-5 border-b border-gray-200">
+        <h2 class="text-lg leading-7 text-gray-900">Accounts</h2>
+        
+        <div class="flex items-center gap-3">
+          <!-- Filter Button -->
+          <button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border-input bg-white shadow-sm hover:bg-gray-50 transition-colors">
+            <span class="text-sm font-semibold text-gray-700">Filter</span>
+          </button>
+
+          <!-- Create Button -->
+          <button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary bg-primary shadow-sm hover:bg-primary-hover transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+              <path d="M9.99999 4.16699V15.8337M4.16666 10.0003H15.8333" stroke="white" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-sm font-semibold text-white">Create</span>
+          </button>
+
+          <!-- Export Button -->
+          <button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-primary bg-primary shadow-sm hover:bg-primary-hover transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+              <path d="M13.3333 13.3332L10 9.9999M10 9.9999L6.66666 13.3332M10 9.9999V17.4999M16.9917 15.3249C17.8044 14.8818 18.4465 14.1806 18.8166 13.3321C19.1866 12.4835 19.2635 11.5359 19.0352 10.6388C18.8068 9.7417 18.2862 8.94616 17.5556 8.37778C16.8249 7.80939 15.9257 7.50052 15 7.4999H13.95C13.6978 6.52427 13.2276 5.61852 12.575 4.85073C11.9223 4.08295 11.104 3.47311 10.1817 3.06708C9.25946 2.66104 8.25712 2.46937 7.25009 2.50647C6.24307 2.54358 5.25755 2.80849 4.36764 3.28129C3.47774 3.7541 2.70659 4.42249 2.11218 5.23622C1.51777 6.04996 1.11557 6.98785 0.935814 7.9794C0.756055 8.97095 0.803418 9.99035 1.07434 10.961C1.34527 11.9316 1.8327 12.8281 2.5 13.5832" stroke="white" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-sm font-semibold text-white">Export</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-bg-header border-b border-gray-200">
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Batch Name</th>
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Status</th>
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Priority</th>
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Client Name</th>
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Input File Name</th>
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">ID Count</th>
+              <th class="px-6 py-3 text-left text-sm font-medium text-gray-900">Date Submitted</th>
+              <th class="px-6 py-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of records; let last = last" [class.border-b]="!last" class="border-gray-200">
+              <td class="px-6 py-4 text-sm text-gray-900">{{ record.batchName }}</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-2xl bg-success-50 text-success-700 text-xs font-medium mix-blend-multiply">
+                  {{ record.status }}
+                </span>
+              </td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-2xl bg-success-50 text-success-700 text-xs font-medium mix-blend-multiply">
+                  {{ record.priority }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-900">{{ record.clientName }}</td>
+              <td class="px-6 py-4 text-sm text-gray-900">{{ record.inputFileName }}</td>
+              <td class="px-6 py-4 text-sm text-gray-900">{{ record.idCount }}</td>
+              <td class="px-6 py-4">
+                <div class="flex flex-col">
+                  <span class="text-sm text-gray-900">{{ record.dateSubmitted }}</span>
+                  <span class="text-sm text-text-muted">{{ record.timeSubmitted }}</span>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <button class="p-1 hover:bg-gray-50 rounded transition-colors">
+                  <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 10.833C10.4602 10.833 10.8333 10.4599 10.8333 9.99967C10.8333 9.53944 10.4602 9.16634 10 9.16634C9.53977 9.16634 9.16667 9.53944 9.16667 9.99967C9.16667 10.4599 9.53977 10.833 10 10.833Z" stroke="#A4A7AE" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 4.99967C10.4602 4.99967 10.8333 4.62658 10.8333 4.16634C10.8333 3.7061 10.4602 3.33301 10 3.33301C9.53977 3.33301 9.16667 3.7061 9.16667 4.16634C9.16667 4.62658 9.53977 4.99967 10 4.99967Z" stroke="#A4A7AE" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 16.6663C10.4602 16.6663 10.8333 16.2932 10.8333 15.833C10.8333 15.3728 10.4602 14.9997 10 14.9997C9.53977 14.9997 9.16667 15.3728 9.16667 15.833C9.16667 16.2932 9.53977 16.6663 10 16.6663Z" stroke="#A4A7AE" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="flex items-center justify-center px-6 py-5 gap-2.5">
+        <span class="text-sm font-medium text-[#818488]">1-7 of 7 Results</span>
+        <button class="p-1 disabled:opacity-50" disabled>
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+            <path d="M12 15L7 10L12 5" stroke="#BDBDBD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="p-1 disabled:opacity-50" disabled>
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+            <path d="M8 15L13 10L8 5" stroke="#BDBDBD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="flex items-center justify-center gap-2 mt-auto py-8">
+    <span class="text-sm text-gray-600">Powered by</span>
+    <img 
+      src="https://api.builder.io/api/v1/image/assets/TEMP/8956559239eb8049e96ab0e0c3a8669516a29dfe?width=200" 
+      alt="BitVenture" 
+      class="h-[14.8px] w-[100px]"
+    />
+  </div>
+</div>
